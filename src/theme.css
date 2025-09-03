@@ -1,0 +1,102 @@
+/* theme.css */
+:root {
+  --bg: #051429; /* deep navy */
+  --card: #0d2141; /* slightly lighter than bg */
+  --border: #2a4567; /* slate border (≈4B6382 toned) */
+  --text: #cdd5db; /* mist */
+  --muted: #a4b5c4; /* cool light */
+
+  --accent: #e3c39d; /* champagne – main CTA */
+  --accent-2: #a68868; /* bronze – subtle highlights */
+  --slate: #4b6382; /* slate – chips/badges/surfaces */
+
+  --brand-accent: #e9f5f9; /* optional logo tint (keep if you like) */
+}
+
+body {
+  background: radial-gradient(
+      1100px 620px at 50% -18%,
+      rgba(227, 195, 157, 0.1),
+      transparent 45%
+    ),
+    var(--bg);
+  color: var(--text);
+}
+
+/* Navbar / menus */
+.navbar,
+.offcanvas,
+.dropdown-menu {
+  background: transparent; /* no solid color */
+  position: absolute; /* overlay on hero */
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10; /* stays above hero img */
+}
+.navbar .nav-link,
+.dropdown-item {
+  color: var(--text); /* light text */
+  font-weight: 500;
+}
+.navbar .nav-link:hover,
+.dropdown-item:hover {
+  color: var(--accent); /* champagne hover */
+}
+
+.navbar .nav-link,
+.dropdown-item {
+  color: var(--text);
+}
+.navbar .nav-link:hover,
+.dropdown-item:hover {
+  color: var(--accent);
+}
+
+/* Buttons */
+.btn-accent {
+  --bs-btn-color: #071739; /* dark text on champagne */
+  --bs-btn-bg: var(--accent);
+  --bs-btn-border-color: color-mix(in srgb, var(--accent), #000 15%);
+  --bs-btn-hover-bg: color-mix(in srgb, var(--accent), #000 8%);
+  --bs-btn-hover-border-color: color-mix(in srgb, var(--accent), #000 22%);
+  --bs-btn-focus-shadow-rgb: 227, 195, 157;
+}
+body::-webkit-scrollbar {
+  display: none;
+}
+.btn-outline-ivory {
+  --bs-btn-color: var(--text);
+  --bs-btn-border-color: var(--slate);
+  --bs-btn-hover-color: #071739;
+  --bs-btn-hover-bg: var(--muted);
+  --bs-btn-hover-border-color: var(--muted);
+}
+
+/* Cards */
+.card-luxe {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.035),
+    rgba(255, 255, 255, 0.01)
+  );
+  border: 1px solid var(--border);
+  box-shadow: 0 14px 32px rgba(5, 14, 32, 0.38);
+}
+
+/* Badges & inputs */
+.badge-accent {
+  background-color: #e3c39d; /* slate tint */
+  color: #2a4567;
+  border: 1px solid rgba(75, 99, 130, 0.35);
+}
+
+.input-dark,
+.form-control {
+  background: #0f2447;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.input-dark::placeholder {
+  color: #9fb0c4;
+}
